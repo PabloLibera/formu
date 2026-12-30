@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Datos Personales | Muñoz Servicios Inmobiliarios</title>
+<style>
+:root{
+  --blue:#075078;
+  --ink:#4d4a5d;
+  --line:#625d76;
+  --paper:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f2f3f5;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{padding:28px 14px}
+.sheet{
+  width:min(100%,768px); min-height:1086px; margin:0 auto; background:var(--paper);
+  position:relative; overflow:hidden; padding:42px 88px 170px;
+  box-shadow:0 8px 30px rgba(0,0,0,.09);
+}
+.brand{height:74px;display:flex;align-items:flex-start;gap:10px;color:#064c70}
+.brand-mark{width:49px;height:49px;flex:0 0 49px}
+.brand-copy{padding-top:13px;line-height:1.05}
+.brand-copy strong{display:block;font-size:18px;letter-spacing:.3px;font-weight:700}
+.brand-copy span{display:block;font-size:9px;font-weight:700;letter-spacing:.1px;margin-top:2px}
+h1{font-size:18px;font-weight:400;margin:18px 0 18px;color:#5d5870}
+form{position:relative;z-index:1}
+.field-row{display:flex;align-items:center;gap:7px;margin:0 0 10px;min-height:21px}
+label{font-size:11px;white-space:nowrap;color:#4d4a55}
+input[type=text],input[type=email],input[type=number],select{
+  min-width:0;height:23px;border:1.4px solid var(--line);border-radius:0;background:#fff;
+  padding:2px 5px;color:#292735;font:12px Arial,Helvetica,sans-serif;outline:none;
+}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 1px rgba(7,80,120,.12)}
+.wide{flex:1}
+.short{width:58px}
+.docno{width:220px}
+.cuit{flex:1}
+.datebox{width:27px;text-align:center}
+.yearbox{width:49px;text-align:center}
+.agebox{width:51px}
+.nationality{flex:1}
+.profession{width:150px}
+.civil{width:150px}
+.nupcias{width:105px}
+.spouse{flex:1;margin-left:0}
+.street{flex:1}
+.number{width:46px}
+.dept{width:46px}
+.party{width:175px}
+.phone{width:135px}
+.mobile{width:135px}
+.email{flex:1}
+.parent{flex:1}
+.doc-types{display:flex;align-items:center;gap:7px;margin-left:auto}
+.doc-types label{display:flex;align-items:center;gap:4px;font-size:10px}
+.doc-types input{appearance:none;width:19px;height:21px;border:1.4px solid var(--line);margin:0;cursor:pointer}
+.doc-types input:checked{background:var(--blue);box-shadow:inset 0 0 0 4px white}
+.doc-label{margin-left:0}
+.spacer{height:13px}
+.note{border-top:1px solid var(--line);margin-top:30px;padding-top:10px;text-align:center;font-size:7.5px;line-height:1.5;color:#575363}
+.note b{font-weight:400}
+.actions{display:flex;justify-content:center;margin-top:22px}
+button{background:var(--blue);color:#fff;border:0;padding:11px 27px;font-size:12px;letter-spacing:.2px;cursor:pointer}
+button:hover{background:#063e60}
+#status{font-size:12px;text-align:center;margin-top:12px;min-height:18px}
+.footer-wave{position:absolute;left:0;bottom:0;width:100%;height:145px;z-index:0}
+.footer-content{position:absolute;bottom:42px;left:0;width:100%;text-align:center;color:#fff;font-size:11px;z-index:1}
+.footer-content span{margin:0 7px}
+@media(max-width:650px){
+ body{padding:0;background:#fff}
+ .sheet{width:100%;min-height:100vh;padding:28px 22px 150px;box-shadow:none}
+ .brand{height:65px}
+ h1{margin-top:14px}
+ .field-row{flex-wrap:wrap;gap:6px;margin-bottom:12px}
+ .field-row>label{min-width:max-content}
+ .wide,.cuit,.nationality,.spouse,.street,.email,.parent{flex:1 1 100%}
+ .docno{flex:1}
+ .doc-types{margin-left:0;flex-wrap:wrap}
+ .profession,.civil{flex:1 1 42%;width:auto}
+ .party{flex:1 1 45%;width:auto}
+ .phone,.mobile{flex:1 1 38%;width:auto}
+ .note{margin-top:24px}
+ .footer-content{bottom:32px;font-size:9px;padding:0 10px;line-height:1.8}
+ .footer-content span{margin:0 3px}
+}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff;padding:0}
+ .sheet{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:11mm 24mm 42mm}
+ .actions,#status{display:none}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="brand" aria-label="Muñoz Servicios Inmobiliarios">
+    <img src="logo-original.png" alt="Muñoz Servicios Inmobiliarios" style="display:block;width:174px;height:auto;object-fit:contain;object-position:left top">
+  </header>
+
+  <h1>Datos Personales</h1>
+
+  <form id="fichaForm" action="enviar.php" method="post">
+    <div class="field-row"><label for="apellido">Apellido/s:</label><input class="wide" id="apellido" name="apellido" type="text" required></div>
+    <div class="field-row"><label for="nombres">Nombre/s (completos):</label><input class="wide" id="nombres" name="nombres" type="text" required></div>
+
+    <div class="field-row">
+      <label for="documento">Documento Nº:</label><input class="docno" id="documento" name="documento" type="text">
+      <div class="doc-types">
+        <span class="doc-label">Tipo:</span>
+        <label>L.E. <input type="checkbox" name="tipo_documento[]" value="L.E."></label>
+        <label>L.C. <input type="checkbox" name="tipo_documento[]" value="L.C."></label>
+        <label>C.I. Pol.Fed. <input type="checkbox" name="tipo_documento[]" value="C.I. Pol.Fed."></label>
+        <label>DNI <input type="checkbox" name="tipo_documento[]" value="DNI"></label>
+      </div>
+    </div>
+
+    <div class="field-row"><label for="cuit">Constancia de C.U.I.T. / C.U.I.L. Nº:</label><input class="cuit" id="cuit" name="cuit_cuil" type="text"></div>
+
+    <div class="field-row">
+      <label>Fecha de Nacimiento:</label>
+      <input class="datebox" name="nacimiento_dia" aria-label="Día de nacimiento" type="text" maxlength="2" inputmode="numeric">
+      <span>/</span>
+      <input class="datebox" name="nacimiento_mes" aria-label="Mes de nacimiento" type="text" maxlength="2" inputmode="numeric">
+      <span>/</span>
+      <input class="yearbox" name="nacimiento_anio" aria-label="Año de nacimiento" type="text" maxlength="4" inputmode="numeric">
+      <label for="edad" style="margin-left:10px">Edad:</label><input class="agebox" id="edad" name="edad" type="number" min="0">
+      <label for="nacionalidad">Nacionalidad:</label><input class="nationality" id="nacionalidad" name="nacionalidad" type="text">
+    </div>
+
+    <div class="spacer"></div>
+    <div class="field-row">
+      <label for="profesion">Profesión:</label><input class="profession" id="profesion" name="profesion" type="text">
+      <label for="estado_civil">Estado civil actual:</label><input class="civil" id="estado_civil" name="estado_civil" type="text">
+      <label for="nupcias">Nupcias:</label><input class="nupcias" id="nupcias" name="nupcias" type="text">
+    </div>
+    <div class="field-row"><label for="conyuge">Nombre/s y apellido del cónyuge:</label><input class="spouse" id="conyuge" name="conyuge" type="text"></div>
+
+    <div class="field-row">
+      <label for="calle">Domicilio: calle:</label><input class="street" id="calle" name="calle" type="text">
+      <label for="numero">Nº:</label><input class="number" id="numero" name="numero" type="text">
+      <label for="depto">Dpto.:</label><input class="dept" id="depto" name="depto" type="text">
+      <label for="partido">Partido:</label><input class="party" id="partido" name="partido" type="text">
+    </div>
+
+    <div class="field-row">
+      <label for="telefono">Teléfono:</label><input class="phone" id="telefono" name="telefono" type="text">
+      <label for="otro_telefono">Otro Teléfono:</label><input class="phone" id="otro_telefono" name="otro_telefono" type="text">
+      <label for="celular">Celular:</label><input class="mobile" id="celular" name="celular" type="text">
+    </div>
+    <div class="field-row"><label for="correo">Correo Electrónico:</label><input class="email" id="correo" name="correo" type="email"></div>
+    <div class="field-row"><label for="madre">Nombre/s y Apellido/s de la madre: *</label><input class="parent" id="madre" name="madre" type="text" required></div>
+    <div class="field-row"><label for="padre">Nombre/s y Apellido/s del Padre: *</label><input class="parent" id="padre" name="padre" type="text" required></div>
+
+    <div class="note">* NOTA: escribir los nombres y apellidos completos, sin abreviaturas, de acuerdo al Documento de identidad, a máquina o con letra de imprenta.</div>
+    <div class="actions"><button type="submit">ENVIAR FICHA</button></div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  </form>
+
+  <svg class="footer-wave" viewBox="0 0 768 145" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#075078" d="M0 95H420C462 55 504 41 548 49c62 11 101 39 153 31 31-5 52-26 67-80v145H0Z"/>
+  </svg>
+  <div class="footer-content">59 Nº 1275 La Plata <span>(0221) 452-6007</span> info@inmomunoz.com.ar</div>
+</main>
+<script>
+const form = document.getElementById('fichaForm');
+const statusBox = document.getElementById('status');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'ENVIANDO...';
+  statusBox.textContent = '';
+  try {
+    const response = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{'Accept':'application/json'} });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.message || 'No se pudo enviar la ficha.');
+    statusBox.textContent = 'La ficha fue enviada correctamente. Muchas gracias.';
+    form.reset();
+  } catch (error) {
+    statusBox.textContent = error.message || 'Ocurrió un error al enviar. Intentá nuevamente.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'ENVIAR FICHA';
+  }
+});
+</script>
+</body>
+</html>
